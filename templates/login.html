@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}登录 · 学生任务管理系统{% endblock %}
+{% block content %}
+<div class="panel auth-panel">
+  <h1>登录</h1>
+  <form method="post" class="task-form">
+    <label>用户名<input type="text" name="username" required autocomplete="username"></label>
+    <label>密码<input type="password" name="password" required autocomplete="current-password"></label>
+    <div class="form-actions">
+      <button class="btn btn-primary" type="submit">登录</button>
+      <a class="btn btn-ghost" href="{{ url_for('register') }}">没有账号？去注册</a>
+    </div>
+  </form>
+  <p class="hint">演示账号：demo / demo123456</p>
+</div>
+{% endblock %}

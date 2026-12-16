@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}{{ '编辑任务' if task else '新建任务' }} · 学生任务管理系统{% endblock %}
+{% block content %}
+<div class="panel form-panel">
+  <h1>{{ '编辑任务' if task else '新建任务' }}</h1>
+  <form method="post" class="task-form">
+    <label>任务标题
+      <input type="text" name="title" required maxlength="100"
+             value="{{ task['title'] if task else '' }}" placeholder="例如：完成 Docker 实验报告">
+    </label>
+    <label>详细描述
+      <textarea name="description" rows="4" maxlength="500"
+                placeholder="补充任务要求、步骤或备注">{{ task['description'] if task else '' }}</textarea>
+    </label>
+    <div class="form-row">
+      <label>状态
+        <select name="status">
+          {% for key, label in STATUS_LABELS.items() %}
+          <option value="{{ key }}" {{ 'selected' if task and task['status'] == key }}>{{ label }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      <label>截止日期
+        <input type="date" name="due_date" value="{{ task['due_date'] if task else '' }}">
+      </label>
+    </div>
+    <div class="form-actions">
+      <button class="btn btn-primary" type="submit">保存</button>
+      <a class="btn btn-ghost" href="{{ url_for('index') }}">取消</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

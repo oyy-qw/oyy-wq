@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}注册 · 学生任务管理系统{% endblock %}
+{% block content %}
+<div class="panel auth-panel">
+  <h1>注册</h1>
+  <form method="post" class="task-form">
+    <label>用户名（至少 3 个字符）
+      <input type="text" name="username" required minlength="3" autocomplete="username">
+    </label>
+    <label>密码（至少 6 位）
+      <input type="password" name="password" required minlength="6" autocomplete="new-password">
+    </label>
+    <div class="form-actions">
+      <button class="btn btn-primary" type="submit">注册并登录</button>
+      <a class="btn btn-ghost" href="{{ url_for('login') }}">已有账号？去登录</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

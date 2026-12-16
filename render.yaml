@@ -1,0 +1,25 @@
+# Render PaaS 蓝图（https://render.com/docs/blueprint-spec）
+# 推送代码到 GitHub 后，在 Render 选择 Blueprint 即可自动创建 Web Service。
+services:
+  - type: web
+    name: taskmanager
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app --bind 0.0.0.0:$PORT
+    healthCheckPath: /health
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: ALLOW_DEMO
+        value: "1"
+      # Render 免费实例仅保证临时目录可写，且休眠/重新部署后清空；
+      # 这里用 /tmp 存放 SQLite，演示数据由应用首次启动自动重建。
+      - key: DB_PATH
+        value: /tmp/taskmanager.db
+    # 如需长期保留用户数据：升级到支持持久磁盘的实例并挂载 disk，
+    # 同时把 DB_PATH 改为 /data/taskmanager.db；或改用 Render Postgres。
+    # disk:
+    #   name: taskdata
+    #   mountPath: /data
+    #   sizeGB: 1

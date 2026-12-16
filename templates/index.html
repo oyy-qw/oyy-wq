@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}任务列表 · 学生任务管理系统{% endblock %}
+{% block content %}
+<section class="stats">
+  <div class="stat-card stat-todo">
+    <div class="stat-num">{{ stats.todo }}</div><div class="stat-label">待办</div>
+  </div>
+  <div class="stat-card stat-doing">
+    <div class="stat-num">{{ stats.doing }}</div><div class="stat-label">进行中</div>
+  </div>
+  <div class="stat-card stat-done">
+    <div class="stat-num">{{ stats.done }}</div><div class="stat-label">已完成</div>
+  </div>
+</section>
+
+<div class="panel">
+  <div class="panel-head">
+    <h1>我的任务</h1>
+    <div class="tabs">
+      <a class="tab {{ 'active' if not active }}" href="{{ url_for('index') }}">全部</a>
+      {% for key, label in STATUS_LABELS.items() %}
+      <a class="tab {{ 'active' if active == key }}" href="{{ url_for('index', status=key) }}">{{ label }}</a>
+      {% endfor %}
+    </div>
+  </div>
+
+  {% if tasks %}
+  <table class="task-table">
+    <thead>
+      <tr><th>标题</th><th>状态</th><th>截止日期</th><th>更新时间</th><th class="col-ops">操作</th></tr>
+    </thead>
+    <tbody>
+      {% for t in tasks %}
+      <tr class="status-{{ t['status'] }}">
+        <td class="cell-title">
+          <a href="{{ url_for('task_edit', task_id=t['id']) }}">{{ t['title'] }}</a>
+          {% if t['description'] %}<p class="desc">{{ t['description'] }}</p>{% endif %}
+        </td>
+        <td><span class="badge badge-{{ t['status'] }}">{{ STATUS_LABELS[t['status']] }}</span></td>
+        <td>{{ t['due_date'] or '—' }}</td>
+        <td class="muted">{{ t['updated_at'] }}</td>
+        <td class="col-ops">
+          <form method="post" action="{{ url_for('task_status', task_id=t['id']) }}" class="inline">
+            <input type="hidden" name="redirect_status" value="{{ active }}">
+            <button class="btn btn-sm btn-outline" type="submit">
+              {% if t['status'] == 'done' %}重置为待办{% elif t['status'] == 'todo' %}开始处理{% else %}标记完成{% endif %}
+            </button>
+          </form>
+          <a class="btn btn-sm btn-outline" href="{{ url_for('task_edit', task_id=t['id']) }}">编辑</a>
+          <form method="post" action="{{ url_for('task_delete', task_id=t['id']) }}" class="inline"
+                onsubmit="return confirm('确定删除该任务？');">
+            <button class="btn btn-sm btn-danger-outline" type="submit">删除</button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <div class="empty">当前分类下暂无任务，点击右上角“新建任务”添加。</div>
+  {% endif %}
+</div>
+{% endblock %}
